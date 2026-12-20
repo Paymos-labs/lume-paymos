@@ -1,0 +1,11 @@
+.deno/
+cov_profile/
+coverage/
+node_modules/
+_site/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

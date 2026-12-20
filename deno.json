@@ -1,0 +1,48 @@
+{
+  "name": "@paymos/lume",
+  "version": "1.0.0",
+  "license": "MIT",
+  "exports": {
+    ".": "./mod.ts",
+    "./server": "./src/server.ts"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "fmt": {
+    "useTabs": false,
+    "lineWidth": 100,
+    "indentWidth": 2,
+    "semiColons": true,
+    "singleQuote": false,
+    "exclude": [
+      "tests/fixtures/contract.json"
+    ]
+  },
+  "lint": {
+    "exclude": [
+      "tests/fixtures/contract.json"
+    ]
+  },
+  "tasks": {
+    "fmt": "deno fmt --check",
+    "lint": "deno lint",
+    "check": "deno check mod.ts src/server.ts",
+    "test": "deno test --allow-net=127.0.0.1,localhost --allow-read"
+  },
+  "publish": {
+    "include": [
+      "LICENSE",
+      "README.md",
+      "SECURITY.md",
+      "CHANGELOG.md",
+      "deno.json",
+      "mod.ts",
+      "src/**/*.ts"
+    ]
+  }
+}
