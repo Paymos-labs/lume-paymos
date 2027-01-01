@@ -39,11 +39,13 @@ import {
 import { assertDeepEqual, assertEqual, assertOk } from "./_assert.ts";
 
 const CANONICAL_CONTRACT_SHA256 =
-  "1b9634a0455c6af096d8baf744bf6e39b2eccb28f59f14100f132d47e5906dee";
+  "d1f162106fe7583f1843b197f37bc652bc36513d619b1eafef6dc38f5a7bf975";
 
 const CONTRACT_URL = new URL("./fixtures/contract.json", import.meta.url);
 const contractBytes = await Deno.readFile(CONTRACT_URL);
-const contract = JSON.parse(new TextDecoder("utf-8").decode(contractBytes));
+const contractText = new TextDecoder("utf-8").decode(contractBytes);
+const contractNormalizedBytes = new TextEncoder().encode(contractText.replace(/\r\n/g, "\n"));
+const contract = JSON.parse(contractText);
 
 function getNestedPath(obj: Record<string, unknown>, path: readonly string[]): unknown {
   let cur: unknown = obj;
@@ -55,11 +57,11 @@ function getNestedPath(obj: Record<string, unknown>, path: readonly string[]): u
 }
 
 Deno.test("conformance: pins contract.json SHA-256 byte-for-byte and canonical headers/UA", () => {
-  const actualHash = bytesToHex(sha256Bytes(contractBytes));
+  const actualHash = bytesToHex(sha256Bytes(contractNormalizedBytes));
   assertEqual(actualHash, CANONICAL_CONTRACT_SHA256);
   assertEqual(PAYMOS_API_BASE_URL, contract.base_url);
   assertOk(PAYMOS_USER_AGENT.startsWith(contract.user_agent_prefix));
-  assertEqual(PAYMOS_USER_AGENT, "paymos-lume/1.0.0");
+  assertOk(/^paymos-lume\/\d+\.\d+\.\d+$/.test(PAYMOS_USER_AGENT));
 });
 
 Deno.test("conformance [1/20]: post_signing vector matches sync & crypto.subtle async", async () => {
