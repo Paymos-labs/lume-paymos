@@ -20,12 +20,14 @@
     "semiColons": true,
     "singleQuote": false,
     "exclude": [
-      "tests/fixtures/contract.json"
+      "tests/fixtures/contract.json",
+      "CHANGELOG.md"
     ]
   },
   "lint": {
     "exclude": [
-      "tests/fixtures/contract.json"
+      "tests/fixtures/contract.json",
+      "CHANGELOG.md"
     ]
   },
   "tasks": {
